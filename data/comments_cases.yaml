@@ -1,0 +1,55 @@
+comments_by_post_cases:
+  - case_id: "smoke_comments_post_1"
+    post_id: 1
+    expected_status: 200
+    expected_post_id: 1
+    expect_non_empty_list: true
+
+  - case_id: "normal_comments_post_2"
+    post_id: 2
+    expected_status: 200
+    expected_post_id: 2
+    expect_non_empty_list: true
+
+  - case_id: "boundary_comments_post_100"
+    post_id: 100
+    expected_status: 200
+    expected_post_id: 100
+    expect_non_empty_list: true
+
+  # 异常用例：查询不存在的帖子(postId=9999)下的评论，真实业务后端预期返回404
+  # 注意：jsonplaceholder是mock模拟接口，没有postId存在性校验，
+  # 实际返回200 + 空数组[]，与真实契约不一致，执行会失败
+  - case_id: "abnormal_comments_post_9999"
+    post_id: 9999
+    expected_status: 404
+    expected_post_id: 9999
+    expect_non_empty_list: false
+
+nested_comments_cases:
+  - case_id: "smoke_nested_post_1"
+    post_id: 1
+    expected_status: 200
+    expected_post_id: 1
+    expect_non_empty_list: true
+
+  - case_id: "boundary_nested_post_100"
+    post_id: 100
+    expected_status: 200
+    expected_post_id: 100
+    expect_non_empty_list: true
+
+  - case_id: "boundary_comments_post_100"
+    post_id: 100
+    expected_status: 200
+    expected_post_id: 100
+    expect_non_empty_list: true
+
+  # 异常用例：查询不存在的帖子(postId=9999)下的评论，真实业务后端预期返回404
+  # 注意：jsonplaceholder是mock模拟接口，没有postId存在性校验，
+  # 实际返回200 + 空数组[]，与真实契约不一致，执行会失败
+  - case_id: "abnormal_comments_post_9999"
+    post_id: 9999
+    expected_status: 404
+    expected_post_id: 9999
+    expect_non_empty_list: false

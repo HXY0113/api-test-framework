@@ -1,0 +1,55 @@
+name: API Automation Test
+
+# 触发条件：当你 push 代码到 main 分支，或者发起 pull request 时自动执行
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    # 运行在 GitHub 提供的 Linux 服务器上
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. 把代码拉取到服务器
+    - uses: actions/checkout@v4
+
+    # 2. 安装 Python 环境
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    # 3. 安装你项目需要的依赖
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        # 安装 allure-pytest 和 jsonpath 等（如果你 requirements.txt 里没写的话）
+        pip install pytest allure-pytest jsonpath
+
+    # 4. 安装 Allure 命令行工具（Ubuntu系统直接 apt 安装）
+    - name: Install Allure CLI
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y default-jre
+        wget https://github.com/allure-framework/allure2/releases/download/2.27.0/allure-2.27.0.tgz
+        tar -zxvf allure-2.27.0.tgz
+        sudo mv allure-2.27.0 /opt/allure
+        sudo ln -s /opt/allure/bin/allure /usr/bin/allure
+
+    # 5. 执行测试并生成 allure 数据
+    - name: Run Tests
+      run: |
+        pytest -v --alluredir=./allure-results
+
+    # 6. 无论测试通过还是失败，都把 Allure 报告作为 Artifact（产物）上传
+    - name: Upload Allure Report
+      if: always() # 无论前面成没成功，都执行这步
+      uses: actions/upload-artifact@v4
+      with:
+        name: allure-report
+        path: allure-results/
+        retention-days: 7 # 报告保留 7 天

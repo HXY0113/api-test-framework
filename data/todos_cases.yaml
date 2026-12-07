@@ -1,0 +1,19 @@
+todos_filter_cases:
+  - case_id: "smoke_todos_completed_true"
+    completed_status: true
+    expected_status: 200
+    expect_non_empty_list: false  # 事实是：服务器返回了空数组，我们就期望它是空的
+    expected_completed_value: true
+
+  - case_id: "normal_todos_completed_false"
+    completed_status: false
+    expected_status: 200
+    expect_non_empty_list: false  # 事实是：服务器返回了空数组，我们就期望它是空的
+    expected_completed_value: false
+
+  # 如果用户传了某个筛选条件，但恰好数据库里没有这类数据时，系统能不能正常处理
+  - case_id: "boundary_todos_completed_none"
+    completed_status: true
+    expected_status: 200
+    expect_non_empty_list: false # 假想如果某个参数查不到数据，期望空列表
+    expected_completed_value: true

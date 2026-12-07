@@ -1,0 +1,105 @@
+get_post_cases:
+  - case_id: "smoke_get_post_1"
+    level: "smoke"
+    post_id: 1
+    expected_status: 200
+    expected_id: 1
+    assert_title_not_empty: true
+
+  - case_id: "normal_get_post_50"
+    level: "normal"
+    post_id: 50
+    expected_status: 200
+    expected_id: 50
+    assert_title_not_empty: true
+
+  - case_id: "boundary_get_post_100"
+    level: "boundary"
+    post_id: 100
+    expected_status: 200
+    expected_id: 100
+    assert_title_not_empty: true
+
+  - case_id: "abnormal_get_post_not_exist"
+    level: "abnormal"
+    post_id: 9999
+    expected_status: 404
+
+get_posts_cases:
+  - case_id: "smoke_get_posts"
+    expected_status: 200
+    expected_count: 100
+
+create_post_cases:
+  - case_id: "smoke_create_post"
+    level: "smoke"
+    payload:
+      title: "foo"
+      body: "bar"
+      userId: 1
+    expected_status: 201
+    expected_userId: 1
+    expected_title: "foo"
+    expected_id: 101
+
+  - case_id: "boundary_create_empty_title"
+    level: "boundary"
+    payload:
+      title: ""
+      body: "bar"
+      userId: 1
+    expected_status: 201
+    expected_userId: 1
+    expected_title: ""
+    expected_id: 101
+
+    # 异常用例：缺少必填title，真实业务后端预期返回400参数非法
+    # 注意：jsonplaceholder是mock模拟接口，没有参数校验，实际返回201，执行会失败
+  - case_id: "abnormal_create_miss_title"
+    level: "abnormal"
+    payload:
+      body: "bar"
+      userId: 1
+    expected_status: 400
+
+    # 异常用例：缺少必填title，真实业务后端预期返回400参数非法
+    # 注意：jsonplaceholder是mock模拟接口，没有参数校验，实际返回201，执行会失败
+  - case_id: "abnormal_create_userId_string"
+    level: "abnormal"
+    payload:
+      title: "test"
+      body: "bar"
+      userId: "abc"
+    expected_status: 400
+
+update_post_cases:
+  - case_id: "smoke_put_post_all_fields"
+    method: "put"
+    post_id: 1
+    payload:
+      id: 1
+      title: "全新的标题"
+      body: "全新的内容"
+      userId: 1
+    expected_status: 200
+    expected_title: "全新的标题"
+    check_body: true  # 标记：PUT 需要全量校验 body
+
+  - case_id: "smoke_patch_post_partial"
+    method: "patch"
+    post_id: 2
+    payload:
+      title: "只改标题"
+    expected_status: 200
+    expected_title: "只改标题"
+    check_body: false # 标记：PATCH 没有传 body，不要校验 body
+
+delete_post_cases:
+  - case_id: "smoke_delete_post_exist"
+    post_id: 1
+    expected_status: 200
+
+  - case_id: "abnormal_delete_post_not_exist"
+    post_id: 9999
+    expected_status: 200
+

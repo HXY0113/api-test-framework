@@ -1,0 +1,4 @@
+extract_cases:
+  - case_id: "smoke_extract_id_and_get_detail"
+    # 假设我们要提取列表里第 3 个帖子的 id（索引为 2）
+    json_path: "$.[2].id"
