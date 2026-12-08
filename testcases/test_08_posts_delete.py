@@ -13,7 +13,7 @@ def test_delete_post(posts_api, case):
 
     # 1. 状态码断言
     assert resp.status_code == case["expected_status"], \
-        f"删除失败 | 请求: DELETE /posts/{case["post_id"]} | 实际状态码: {resp.status_code}"
+        f"删除失败 | 请求: DELETE /posts/{case['post_id']} | 实际状态码: {resp.status_code}"
 
     # 2. 响应体结构断言
     # 删除成功后，大多数系统会返回 {}（空字典）。
