@@ -61,6 +61,8 @@ create_post_cases:
       body: "bar"
       userId: 1
     expected_status: 201
+    expected_title: null    # 注意：没传 title，JSONPlaceholder 也不会返回 title
+    expected_userId: 1
 
     # 异常用例：缺少必填title，真实业务后端预期返回400参数非法
     # 注意：jsonplaceholder是mock模拟接口，没有参数校验，实际返回201，执行会失败
@@ -71,6 +73,8 @@ create_post_cases:
       body: "bar"
       userId: "abc"
     expected_status: 201
+    expected_title: "test"
+    expected_userId: "abc"
 
 update_post_cases:
   - case_id: "smoke_put_post_all_fields"

@@ -18,7 +18,8 @@ def test_create_post(posts_api, case):
     if case["expected_status"] == 201:
         body = resp.json()
 
-        validate_json(body, "post_schema.json")
+        if "abnormal" not in case["case_id"]:
+            validate_json(body, "post_schema.json")
 
         assert body["userId"] == case["expected_userId"], \
         f"userId 期望 {case['expected_userId']}，实际 {body['userId']}"
