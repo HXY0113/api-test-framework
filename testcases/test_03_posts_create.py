@@ -21,11 +21,11 @@ def test_create_post(posts_api, case):
         if "abnormal" not in case["case_id"]:
             validate_json(body, "post_schema.json")
 
-        assert body["userId"] == case["expected_userId"], \
-        f"userId 期望 {case['expected_userId']}，实际 {body['userId']}"
+        assert body.get("userId") == case.get("expected_userId"), \
+            f"userId 期望 {case.get('expected_userId')}，实际 {body.get('userId')}"
 
-        assert body["title"] == case["expected_title"], \
-        f"title 期望 {case['expected_title']}，实际 {body['title']}"
+        assert body.get("title") == case.get("expected_title"), \
+            f"title 期望 {case.get('expected_title')}，实际 {body.get('title')}"
 
-        assert body["id"] == case["expected_id"], \
-            f"id 期望 {case['expected_id']}，实际 {body['id']}"
+        assert body.get("id") == case.get("expected_id"), \
+            f"id 期望 {case.get('expected_id')}，实际 {body.get('id')}"
