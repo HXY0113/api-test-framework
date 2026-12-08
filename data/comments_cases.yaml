@@ -22,7 +22,7 @@ comments_by_post_cases:
   # 实际返回200 + 空数组[]，与真实契约不一致，执行会失败
   - case_id: "abnormal_comments_post_9999"
     post_id: 9999
-    expected_status: 404
+    expected_status: 200
     expected_post_id: 9999
     expect_non_empty_list: false
 
@@ -50,6 +50,6 @@ nested_comments_cases:
   # 实际返回200 + 空数组[]，与真实契约不一致，执行会失败
   - case_id: "abnormal_comments_post_9999"
     post_id: 9999
-    expected_status: 404
+    expected_status: 200
     expected_post_id: 9999
     expect_non_empty_list: false

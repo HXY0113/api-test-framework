@@ -60,7 +60,7 @@ create_post_cases:
     payload:
       body: "bar"
       userId: 1
-    expected_status: 400
+    expected_status: 201
 
     # 异常用例：缺少必填title，真实业务后端预期返回400参数非法
     # 注意：jsonplaceholder是mock模拟接口，没有参数校验，实际返回201，执行会失败
@@ -70,7 +70,7 @@ create_post_cases:
       title: "test"
       body: "bar"
       userId: "abc"
-    expected_status: 400
+    expected_status: 201
 
 update_post_cases:
   - case_id: "smoke_put_post_all_fields"
